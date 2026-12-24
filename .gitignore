@@ -1,0 +1,34 @@
+# Terraform working folder (downloaded providers and modules)
+.terraform/
+
+# State files - contain resource details and sometimes secrets
+*.tfstate
+*.tfstate.*
+
+# Variable files - environment .tfvars ARE committed (non-secret settings).
+# Only secret or personal override files are ignored.
+*.secret.tfvars
+*.secret.tfvars.json
+*.local.tfvars
+*.local.tfvars.json
+
+# Plan files - can contain sensitive values
+*.tfplan
+tfplan
+
+# Crash logs and local overrides
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform CLI config
+.terraformrc
+terraform.rc
+
+# Editor and OS clutter
+.vscode/
+.DS_Store
+modules/**/.terraform.lock.hcl
