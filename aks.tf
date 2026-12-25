@@ -1,8 +1,9 @@
 resource "azurerm_kubernetes_cluster" "aks" {
-  name                = "aks-lonestar-dev"
-  location            = azurerm_resource_group.lonestar.location
-  resource_group_name = azurerm_resource_group.lonestar.name
-  dns_prefix          = "aks-lonestar-dev"
+  name                   = "aks-lonestar-dev"
+  location               = azurerm_resource_group.lonestar.location
+  resource_group_name    = azurerm_resource_group.lonestar.name
+  dns_prefix             = "aks-lonestar-dev"
+  local_account_disabled = true
 
   default_node_pool {
     name           = "system"
@@ -25,5 +26,10 @@ resource "azurerm_kubernetes_cluster" "aks" {
     pod_cidr            = "192.168.0.0/16"
     service_cidr        = "172.16.0.0/16"
     dns_service_ip      = "172.16.0.10"
+  }
+
+  azure_active_directory_role_based_access_control {
+    azure_rbac_enabled = true
+    tenant_id          = data.azurerm_client_config.current.tenant_id
   }
 }
