@@ -12,7 +12,9 @@ spec:
     metadata:
       labels:
         app: app
+        azure.workload.identity/use: "true"
     spec:
+      serviceAccountName: app-sa
       containers:
         - name: app
           image: acraksplatdev1uaz.azurecr.io/aksplat-app:a7f136e

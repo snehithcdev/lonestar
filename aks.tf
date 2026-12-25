@@ -1,9 +1,11 @@
 resource "azurerm_kubernetes_cluster" "aks" {
-  name                   = "aks-lonestar-dev"
-  location               = azurerm_resource_group.lonestar.location
-  resource_group_name    = azurerm_resource_group.lonestar.name
-  dns_prefix             = "aks-lonestar-dev"
-  local_account_disabled = true
+  name                      = "aks-lonestar-dev"
+  location                  = azurerm_resource_group.lonestar.location
+  resource_group_name       = azurerm_resource_group.lonestar.name
+  dns_prefix                = "aks-lonestar-dev"
+  local_account_disabled    = true
+  oidc_issuer_enabled       = true
+  workload_identity_enabled = true
 
   default_node_pool {
     name           = "system"
